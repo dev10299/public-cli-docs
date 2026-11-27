@@ -191,13 +191,13 @@ Show a commit's metadata and diff (defaults to `HEAD`).
         - `-qmax:v <0-51>`: Nvidia worst allowed quality; 25 is a good balance
     - GPU Intel: `ffmpeg -hwaccel qsv -hwaccel_output_format qsv -i "<InputVideoPath>" -vf "scale=<Width>:<Height>,hflip" -c:v h264_qsv -global_quality 22 -c:a copy "<OutputVideoPath>"`
         
-        h264_csv specific flags:
+        h264_qsv specific flags:
         - `-hwaccel qsv`: enable GPU-accelerated decoding via Intel QSV
         - `-global_quality <0-51>`: encoding quality; lower = better; 22 is a good balance
     - CPU: `ffmpeg -i "<InputVideoPath>" -vf "scale=<Width>:<Height>,hflip" -c:v libx264 -crf 23 -c:a copy "<OutputVideoPath>"`
         
         libx264 specific flags
-        - `-crf <0-51>`: encoding quality; lower = better; 20 is a good balance for quality and size
+        - `-crf <0-51>`: encoding quality; lower = better; 23 is a good balance for quality and size
 - Notes:
     - `-vsync vfr`: add after input source when encountering variable framerate videos (requires CPU encoder)
 - Flags:
