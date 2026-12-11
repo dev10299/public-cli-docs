@@ -150,6 +150,20 @@ Show a commit's metadata and diff (defaults to `HEAD`).
 
 ---
 
+#### ffmpeg (Convert MKV to MP4 for Browser Playback)
+
+- Examples:
+    - Remux (try first): `ffmpeg -i "<InputVideoPath>.mkv" -c copy "<OutputVideoPath>.mp4"`
+    - Remux with audio re-encoded to AAC: `ffmpeg -i "<InputVideoPath>.mkv" -c:v copy -c:a aac -b:a 192k "<OutputVideoPath>.mp4"`
+- Flags:
+    - `-c:v copy`: copy video stream as-is
+    - `-c:a aac`: re-encode audio to AAC
+    - `-b:a <bitrate>`: audio bitrate, e.g. `192k`
+- Notes:
+    - `-c copy` is not enough when the audio codec is not browser-compatible (e.g. DTS, AC3/E-AC3, TrueHD, FLAC): the file plays with audio in VLC but is video-only in Firefox/Chrome
+
+---
+
 #### ffmpeg (Copy Video Without Metadata)
 
 - Examples:
